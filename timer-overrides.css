@@ -1,0 +1,13 @@
+.workshop-timer{display:grid;grid-template-columns:minmax(260px,1fr) auto auto;align-items:center;gap:18px;background:#102f3a!important;border-color:rgba(102,217,211,.5)!important;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.workshop-timer>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:18px;row-gap:5px;min-width:0!important}
+.workshop-timer>div:first-child .eyebrow{grid-column:1/-1;color:#9be9e3!important}
+.workshop-timer strong{font-size:clamp(34px,4vw,52px)!important;line-height:1;color:#f5fffe!important;text-shadow:0 0 16px rgba(102,217,211,.25)}
+.workshop-timer small{font-size:12px;color:#b9d6d5!important;line-height:1.35}
+.workshop-timer label{color:#d9eeee!important}
+.workshop-timer input{color:#f5fffe!important;background:#071b22!important;border-color:rgba(102,217,211,.5)!important}
+.timer-actions button{background:#173f4a;color:#ecffff;border-color:rgba(102,217,211,.55)}
+.timer-actions button:hover{background:#225564}
+.workshop-timer.timer-warning{background:#3b321c!important}.workshop-timer.timer-danger{background:#4b2224!important}
+.generation-activity{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:15px 18px;border:1px solid rgba(102,217,211,.5);border-radius:8px;background:#102f3a;color:#eaf6f5;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.generation-activity[hidden]{display:none}.generation-spinner{font-size:28px;line-height:1;color:#66d9d3;animation:generation-spin 1.2s linear infinite}.generation-activity div{display:grid;gap:4px;flex:1}.generation-activity strong{font-size:14px}.generation-activity small{color:#b9d6d5;font-size:12px}.generation-activity>b{font:700 18px 'DM Mono',monospace;color:#66d9d3;white-space:nowrap}@keyframes generation-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.workshop-timer{display:block}.workshop-timer>div:first-child{margin-bottom:12px}.workshop-timer label{margin:0 0 12px}.timer-actions{flex-wrap:wrap}.generation-activity{align-items:flex-start}.generation-activity>b{margin-left:auto}}

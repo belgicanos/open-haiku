@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131a" />
+    <title>Aquarium vivant — atelier IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="live.css" />
+    <link rel="stylesheet" href="archive.css" />
+    <link rel="stylesheet" href="pdf-theme.css" />
+    <link rel="stylesheet" href="timer-overrides.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">◌</span><span>AQUARIUM<br /><b>VIVANT</b></span></div>
+        <div class="show-status"><span class="pulse"></span><span>SPECTACLE EN PRÉPARATION</span></div>
+        <nav class="workflow" aria-label="Progression du spectacle">
+          <div class="workflow-step active"><span>01</span><div><b>Questions</b><small>3 groupes en cours</small></div></div>
+          <div class="workflow-step"><span>02</span><div><b>Histoires IA</b><small>À générer</small></div></div>
+          <div class="workflow-step"><span>03</span><div><b>Écoute & choix</b><small>En attente</small></div></div>
+          <div class="workflow-step"><span>04</span><div><b>Bande son</b><small>En attente</small></div></div>
+          <div class="workflow-step"><span>05</span><div><b>Scène Arduino</b><small>En attente</small></div></div>
+        </nav>
+        <div class="tank-mini"><div class="mini-water"><span class="fish fish-a">›</span><span class="fish fish-b">›</span><span class="bubble b1"></span><span class="bubble b2"></span></div><div class="mini-leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>APERÇU DES AQUARIUMS</small></div>
+        <button class="ghost-button" id="settingsButton">⚙ Configuration IA</button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar"><div><span class="eyebrow">CONSOLE DE L’ATELIER · OPEN HAIKU</span><h1>Donnez une histoire<br /><em>à l’aquarium.</em></h1></div><div class="topbar-right"><a class="role-link" href="group.html?group=1">Vue groupe ↗</a><span class="connection" id="connectionStatus"><i></i> Connexion locale</span><button class="secondary-button" id="newSessionButton">Nouvelle session</button></div></header>
+
+        <section class="hero-card"><div class="hero-copy"><span class="archive-label">ARCHIVE</span><div class="archive-id" id="archiveId">261202_S2G1C</div><h2>Les groupes construisent<br />le monde sous l’eau.</h2><p>Chaque groupe remplit l’archive Open Haiku. Les trois versions sont ensuite confiées à trois modèles différents pour faire naître trois récits de science-fiction.</p></div><div class="hero-orb"><div class="orb-glow"></div><div class="orb-inner">◌</div><span>OPEN<br />HAIKU</span></div></section>
+
+        <section class="group-section"><div class="section-heading"><div><span class="eyebrow">COLLECTE DES IDÉES</span><h2>Trois regards, un même aquarium</h2></div><div class="question-progress"><span id="questionCount">1 / 16</span><div class="progress-track"><i id="questionProgress"></i></div></div></div>
+          <div class="workshop-timer" id="workshopTimer"><div><span class="eyebrow">MINUTERIE DE L’ATELIER</span><strong id="timerDisplay">15:00</strong><small id="timerMessage">Prête à démarrer pour les trois groupes.</small></div><label>Durée (minutes)<input id="timerMinutes" type="number" min="1" max="180" value="15" /></label><div class="timer-actions"><button class="secondary-button" id="timerStartButton">Lancer</button><button class="secondary-button" id="timerStopButton">Arrêter</button><button class="secondary-button" id="timerResetButton">Réinitialiser</button></div></div>
+          <div class="group-tabs" id="groupTabs"><button class="group-tab active" data-tab-group="0"><span class="tab-dot coral"></span><div><b>Groupe 01</b><small>Anthropic</small></div><strong>→</strong></button><button class="group-tab" data-tab-group="1"><span class="tab-dot cyan"></span><div><b>Groupe 02</b><small>Mistral</small></div><strong>→</strong></button><button class="group-tab" data-tab-group="2"><span class="tab-dot violet"></span><div><b>Groupe 03</b><small>DeepSeek</small></div><strong>→</strong></button></div>
+          <div class="question-card"><div class="question-number" id="questionNumber">QUESTION 01</div><div class="question-body"><h3 id="questionTitle">Qui vit dans cet aquarium ?</h3><p id="questionHint">Imaginez les personnages cachés derrière les vitres. Donnez-leur une présence, un désir, une façon de bouger.</p><textarea id="answerInput" placeholder="Écrivez votre réponse ici…"></textarea><div class="question-meta"><span id="answerStatus">Réponse du groupe 01</span><div class="question-actions"><button class="secondary-button" id="previousButton" disabled>← Précédente</button><button class="primary-button" id="nextButton">Question suivante <span>→</span></button></div></div></div></div>
+        </section>
+
+        <section class="live-section"><div class="section-heading"><div><span class="eyebrow">SUIVI EN DIRECT</span><h2>Ce que les groupes ont déjà écrit</h2></div><span class="ai-badge" id="liveStatus">✦ SYNCHRONISATION LOCALE</span></div><div class="live-grid" id="liveGrid"></div></section>
+
+        <section class="story-section" id="storySection"><div class="section-heading"><div><span class="eyebrow">APRÈS LES QUESTIONS</span><h2>Les histoires proposées par l’IA</h2></div><span class="ai-badge">✦ OPENROUTER</span></div><div class="story-grid" id="storyGrid"><article class="story-placeholder"><div class="placeholder-icon">✦</div><h3>Trois histoires vont naître ici</h3><p>Terminez les questions des trois groupes pour lancer l’écriture.</p></article></div><div class="generate-row"><div class="story-length-control"><label for="storyLength">Longueur cible</label><select id="storyLength"><option value="250">250 mots · court</option><option value="400">400 mots · moyen</option><option value="550" selected>550 mots · 3 minutes</option><option value="700">700 mots · 3–4 minutes</option><option value="850">850 mots · long</option></select><small>La longueur reste une cible souple.</small></div><button class="primary-button large" id="generateButton">Générer les 3 histoires <span>✦</span></button></div></section>
+
+        <section class="audio-tools" id="audioTools" hidden><div class="section-heading"><div><span class="eyebrow">AUDIO FINAL · ÉTAPE CONFIRMÉE</span><h2 id="selectedStoryLabel">Histoire sélectionnée</h2></div><span class="ai-badge">✦ SUNOAPI.ORG · WHISPER · SCRIBE</span></div><div class="tool-panel"><div class="music-generator"><div><span class="eyebrow">GÉNÉRER LA BANDE SON</span><h3>Une étape manuelle avant chaque génération</h3><p>Le texte sélectionné sera envoyé à SunoAPI.org. Tu peux modifier le style, choisir une version avec voix, puis confirmer.</p></div><label>Style musical<input id="musicStyle" value="bande son de science-fiction aquatique, cinématique, étrange, lente, textures électroniques et cordes, voix française claire" /></label><label class="check-label"><input id="musicInstrumental" type="checkbox" /> Instrumental uniquement (sans texte chanté)</label><button class="primary-button" id="musicGenerateButton">Générer avec SunoAPI.org</button><div class="music-job-status" id="musicJobStatus">Aucune génération lancée.</div></div><div class="uploaded-audio"><label class="upload-label">Importer une chanson finale<input id="audioInput" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a" /></label><p class="tool-help">Tu peux toujours utiliser une chanson créée ailleurs, par exemple Suno directement.</p><div class="analysis-actions"><button class="secondary-button" id="analyzeAudioButton" disabled>Analyser avec MLX Whisper</button><button class="secondary-button" id="analyzeScribeButton" disabled>Analyser avec Scribe v2</button></div><div class="analysis-compare" id="analysisCompare">Aucune analyse réalisée.</div></div><div class="timeline" id="timeline"></div><div class="tool-actions"><button class="secondary-button" id="saveTimelineButton">Enregistrer la timeline</button><button class="primary-button" id="arduinoButton">Générer le sketch Arduino</button></div><div class="arduino-result" id="arduinoResult" hidden><pre id="arduinoCode"></pre><a class="primary-button" id="arduinoDownload" download="open-haiku-scene.ino">Télécharger le .ino</a></div></div></section>
+        <section class="hardware-tools"><div class="section-heading"><div><span class="eyebrow">SCÈNE · PROFIL MATÉRIEL</span><h2>Paramètres Arduino éditables</h2></div><span class="ai-badge">✦ RÉFÉRENCE ORBIS</span></div><div class="tool-panel"><p class="hardware-note">Modifiez ici les broches, les limites et les règles de sécurité. Le sketch ORBIS testé reste inchangé.</p><textarea id="hardwareJson" class="hardware-json" spellcheck="false"></textarea><button class="primary-button" id="saveHardwareButton">Enregistrer le profil matériel</button></div></section>
+
+        <section class="next-section"><div class="next-card"><div><span class="eyebrow">SUITE DU PARCOURS</span><h3>Quand une histoire sera choisie</h3><p>Le texte pourra être transformé en voix, en bande son, puis synchronisé avec les mouvements des personnages et la bande LED.</p></div><div class="next-chips"><span>02 · TTS</span><span>03 · CHOIX</span><span>04 · BANDE SON</span><span>05 · ARDUINO</span></div></div></section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="settingsDialog"><form method="dialog" class="settings-panel"><button class="close-button" value="cancel">×</button><span class="eyebrow">CONFIGURATION</span><h2>Modèles OpenRouter</h2><p>Ces modèles sont enregistrés pour la session en cours. Utilise les identifiants visibles dans OpenRouter.</p><label>Groupe 01 · écriture<input id="modelGroup1" value="openai/gpt-oss-20b" /></label><label>Groupe 02 · écriture<input id="modelGroup2" value="mistralai/mistral-small-3.2-24b-instruct" /></label><label>Groupe 03 · écriture<input id="modelGroup3" value="deepseek/deepseek-chat" /></label><label>Planification de scène<input id="modelScene" value="mistralai/mistral-small-3.2-24b-instruct" /></label><label>Code Arduino<input id="modelCode" value="anthropic/claude-haiku-4.5" /></label><label>Modèle TTS<input id="modelTts" value="mistralai/voxtral-mini-tts-3-0" /></label><label>Voix française TTS<input id="modelTtsVoice" value="voice_592" /><small>Voxtral 3 : Marie. Autres voix françaises : voice_3137, voice_589, voice_3141.</small></label><div class="settings-actions"><button class="ghost-button" value="cancel">Annuler</button><button class="primary-button" id="saveSettings" value="default">Enregistrer</button></div></form></dialog>
+    <script src="app.js?v=open-haiku-11"></script>
+  </body>
+</html>
